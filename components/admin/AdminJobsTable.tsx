@@ -137,8 +137,8 @@ function AdminJobRow({
         logger.error('Status update failed', { jobId: job.id, from: previousStatus, to: newStatus, error: result.error })
         return
       }
-      if (result?.status) {
-        logger.info('Status updated', { jobId: job.id, from: previousStatus, to: result.status })
+      if (result?.data?.status) {
+        logger.info('Status updated', { jobId: job.id, from: previousStatus, to: result.data.status })
       }
       broadcastChannel?.postMessage({ type: 'job-updated' })
       router.refresh()
@@ -331,8 +331,8 @@ function AdminJobCard({
         logger.error('Status update failed', { jobId: job.id, from: previousStatus, to: newStatus, error: result.error })
         return
       }
-      if (result?.status) {
-        logger.info('Status updated', { jobId: job.id, from: previousStatus, to: result.status })
+      if (result?.data?.status) {
+        logger.info('Status updated', { jobId: job.id, from: previousStatus, to: result.data.status })
       }
       broadcastChannel?.postMessage({ type: 'job-updated' })
       router.refresh()
@@ -580,7 +580,7 @@ export function AdminJobsTable({ initialJobs, fetchError }: AdminJobsTableProps)
         return
       }
 
-      const newJob = result?.job
+      const newJob = result?.data
       if (!newJob) {
         setCreationError('Job was created but no data was returned.')
         return

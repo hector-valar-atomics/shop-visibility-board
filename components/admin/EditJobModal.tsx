@@ -88,8 +88,8 @@ export function EditJobModal({ job, onClose, onSaved }: EditJobModalProps) {
         return
       }
 
-      if (result?.job) {
-        onSaved(result.job)
+      if (result?.data) {
+        onSaved(result.data)
       }
 
       onClose()
